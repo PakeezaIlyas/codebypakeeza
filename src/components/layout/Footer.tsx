@@ -1,7 +1,14 @@
+import { cacheLife } from "next/cache";
 import { LuArrowUp, LuArrowUpRight } from "react-icons/lu";
 import { nav, site } from "@/data/portfolio";
 import { Logo } from "./Logo";
 import { Socials } from "./Socials";
+
+async function CopyrightYear() {
+  "use cache";
+  cacheLife("days");
+  return <>{new Date().getFullYear()}</>;
+}
 
 export function Footer() {
   return (
@@ -36,7 +43,7 @@ export function Footer() {
           </div>
 
           <nav aria-label="Footer">
-            <p className="mb-5 font-ui text-xs uppercase tracking-[0.24em] text-fg-3">Navigate</p>
+            <p className="mb-5 font-ui text-xs uppercase tracking-[0.24em] text-fg-2">Navigate</p>
             <ul className="grid grid-cols-2 gap-x-6 gap-y-3">
               {nav.map((n) => (
                 <li key={n.id}>
@@ -49,7 +56,7 @@ export function Footer() {
           </nav>
 
           <div>
-            <p className="mb-5 font-ui text-xs uppercase tracking-[0.24em] text-fg-3">Connect</p>
+            <p className="mb-5 font-ui text-xs uppercase tracking-[0.24em] text-fg-2">Connect</p>
             <Socials size="sm" />
             <p className="mt-6 text-sm text-fg-3">Based in {site.location}</p>
           </div>
@@ -64,7 +71,7 @@ export function Footer() {
 
         <div className="mt-8 flex flex-col items-center justify-between gap-6 border-t border-line pt-8 text-sm text-fg-3 sm:flex-row">
           <p>
-            © {new Date().getFullYear()} {site.name}. Designed & built with Next.js.
+            © <CopyrightYear /> {site.name}. Designed & built with Next.js.
           </p>
           <a
             href="#top"

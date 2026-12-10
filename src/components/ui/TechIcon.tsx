@@ -14,6 +14,10 @@ import {
   SiGithub,
   SiHtml5,
   SiJavascript,
+  SiJetpackcompose,
+  SiMaterialdesign,
+  SiOpenjdk,
+  SiPython,
   SiKotlin,
   SiMysql,
   SiNextdotjs,
@@ -28,7 +32,7 @@ import {
   SiVercel,
   SiZod,
 } from "react-icons/si";
-import { LuCode, LuDatabase, LuMail, LuShieldCheck, LuSparkles, LuSquareTerminal } from "react-icons/lu";
+import { LuCode, LuDatabase, LuLayers, LuMail, LuPlug, LuShieldCheck, LuSparkles, LuSquareTerminal } from "react-icons/lu";
 
 const map: Record<string, IconType> = {
   react: SiReact,
@@ -64,6 +68,12 @@ const map: Record<string, IconType> = {
   terminal: LuSquareTerminal,
   database: LuDatabase,
   code: LuCode,
+  jetpackcompose: SiJetpackcompose,
+  materialdesign: SiMaterialdesign,
+  java: SiOpenjdk,
+  python: SiPython,
+  layers: LuLayers,
+  api: LuPlug,
 };
 
 export function TechIcon({ name, className }: { name: string; className?: string }) {

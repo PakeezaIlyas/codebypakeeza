@@ -17,7 +17,7 @@ export function Reveal({
   className,
   delay = 0,
   y = 28,
-  blur = true,
+  blur = false,
   scale = false,
   once = true,
   ...rest
@@ -63,16 +63,16 @@ export function RevealGroup({
   );
 }
 
-export function RevealItem({ children, className, ...rest }: HTMLMotionProps<"div">) {
+export function RevealItem({ children, className, blur = false, ...rest }: HTMLMotionProps<"div"> & { blur?: boolean }) {
   return (
     <motion.div
       className={className}
       variants={{
-        hidden: { opacity: 0, y: 24, filter: "blur(8px)" },
+        hidden: blur ? { opacity: 0, y: 24, filter: "blur(8px)" } : { opacity: 0, y: 24 },
         show: {
           opacity: 1,
           y: 0,
-          filter: "blur(0px)",
+          ...(blur ? { filter: "blur(0px)" } : {}),
           transition: { duration: 0.8, ease: [0.22, 1, 0.36, 1] },
         },
       }}

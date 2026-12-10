@@ -38,7 +38,7 @@ export function TextReveal({
           return (
             <span key={i} className="inline-block overflow-hidden pb-[0.12em] align-bottom">
               <motion.span
-                className={cn("inline-block", accent && "text-gradient-animated")}
+                className={cn("inline-block", accent && "text-gradient")}
                 variants={{
                   hidden: reduce ? { opacity: 0 } : { y: "110%", rotate: 4, opacity: 0 },
                   show: {

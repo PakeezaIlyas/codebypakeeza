@@ -37,7 +37,7 @@ export function SectionHeading({
         className="font-display text-[clamp(2.3rem,5.4vw,4.4rem)] font-semibold leading-[1.02] tracking-[-0.035em] text-fg"
       />
       {intro && (
-        <Reveal delay={0.15}>
+        <Reveal delay={0.15} blur>
           <p className="mt-6 text-lg leading-relaxed text-fg-2 md:text-xl">{intro}</p>
         </Reveal>
       )}

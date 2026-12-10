@@ -18,7 +18,7 @@ export function Logo({ className }: { className?: string }) {
     <span className={cn("group inline-flex items-center gap-3", className)}>
       <LogoMark className="transition-transform duration-500 group-hover:rotate-[8deg] group-hover:scale-105" />
       <span className="font-display text-[1.05rem] font-semibold tracking-tight text-fg">
-        pakeeza<span className="text-accent">.</span>dev
+        <span className="text-fg-3">codeby</span>pakeeza<span className="text-accent">.</span>
       </span>
     </span>
   );

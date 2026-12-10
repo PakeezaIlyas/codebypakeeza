@@ -60,12 +60,13 @@ export function Navbar() {
           className={cn(
             "mx-auto flex h-16 max-w-[1240px] items-center justify-between rounded-2xl px-4 transition-all duration-500 md:px-5",
             scrolled
-              ? "glass shadow-[0_10px_40px_-15px_rgba(0,0,0,0.8),inset_0_1px_0_rgba(255,255,255,0.04)]"
+              ? "glass-blur shadow-[0_10px_40px_-15px_rgba(0,0,0,0.8),inset_0_1px_0_rgba(255,255,255,0.04)]"
               : "border border-transparent",
           )}
         >
-          <a href="#top" aria-label={`${site.name}: back to top`} className="rounded-lg">
+          <a href="#top" className="rounded-lg">
             <Logo />
+            <span className="sr-only">, back to top</span>
           </a>
 
           <ul className="hidden items-center gap-1 lg:flex">

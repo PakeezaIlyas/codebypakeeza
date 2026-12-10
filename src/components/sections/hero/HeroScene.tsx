@@ -120,14 +120,14 @@ export default function HeroScene() {
     const io = new IntersectionObserver(([e]) => (visible = e.isIntersecting));
     io.observe(mount);
 
-    const clock = new THREE.Clock();
+    const start = performance.now();
     let frame = 0;
     const pos = geometry.attributes.position as THREE.BufferAttribute;
 
     const render = () => {
       frame = requestAnimationFrame(render);
       if (!visible) return;
-      const t = clock.getElapsedTime() * (reduce ? 0 : 1);
+      const t = reduce ? 0 : (performance.now() - start) / 1000;
 
       for (let k = 0; k < count; k++) {
         const x = base[k * 2];
